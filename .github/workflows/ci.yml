@@ -117,6 +117,9 @@ jobs:
       - name: Check i18n catalogs
         run: vp run i18n:check
 
+      - name: Check for telemetry and unreviewed outside hosts
+        run: vp run check:endpoints
+
       - name: Check
         run: vp check
 

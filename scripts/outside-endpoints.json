@@ -1,0 +1,155 @@
+{
+  "$comment": "Outside hosts that shipped source may name. scripts/check-outside-endpoints.ts fails the build on any host not listed here. Telemetry hosts (T3 ingest, PostHog, Axiom, Sentry) fail even if listed. Add a host only with a reason a reviewer can check.",
+  "groups": [
+    {
+      "reason": "AI provider APIs, sign-in and CLI downloads, used only for providers the user sets up",
+      "hosts": [
+        "api.anthropic.com",
+        "claude.ai",
+        "downloads.claude.ai",
+        "api.openai.com",
+        "auth.openai.com",
+        "chatgpt.com",
+        "releases.openai.com",
+        "api.x.ai",
+        "x.ai",
+        "cli-chat-proxy.grok.com",
+        "openrouter.ai",
+        "opencode.ai",
+        "api.cursor.com",
+        "api2.cursor.sh",
+        "cursor.com",
+        "origin.cursor.com",
+        "downloads.cursor.com",
+        "api.meta.ai",
+        "muse.ai",
+        "accounts.google.com",
+        "antigravity.google",
+        "antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+        "storage.googleapis.com",
+        "vertexaisearch.cloud.google.com",
+        "releases.fx.sh",
+        "agentclientprotocol.com",
+        "cdn.agentclientprotocol.com",
+        "agent-plugins.org",
+        "api.elevenlabs.io",
+        "elevenlabs.io",
+        "huggingface.co"
+      ]
+    },
+    {
+      "reason": "Source control and issue trackers the user connects",
+      "hosts": [
+        "github.com",
+        "api.github.com",
+        "cli.github.com",
+        "raw.githubusercontent.com",
+        "github.githubassets.com",
+        "gitlab.com",
+        "bitbucket.org",
+        "api.bitbucket.org",
+        "dev.azure.com",
+        "codeberg.org",
+        "gitea.com",
+        "git.cafe",
+        "source.tanstack.com",
+        "linear.app",
+        "api.linear.app",
+        "id.atlassian.com"
+      ]
+    },
+    {
+      "reason": "T3 services the user opts into: hosted app, T3 Connect relay and tunnels, install script, legal pages. Listed exactly, so a new T3 subdomain needs review",
+      "hosts": [
+        "t3.codes",
+        "app.t3.codes",
+        "latest.app.t3.codes",
+        "nightly.app.t3.codes",
+        "relay.t3.codes",
+        "t3.chat"
+      ]
+    },
+    {
+      "reason": "The user's own Tailscale machines and sign-in",
+      "hosts": ["*.ts.net", "login.tailscale.com"]
+    },
+    {
+      "reason": "App updates, builds and stores: Expo updates and push, app store links, Maven, Windows signing timestamps, npm and Open VSX lookups, Chrome for Testing downloads, Clerk's Cloudflare captcha. Note: expo-updates sends a persistent EAS-Client-ID with each update check",
+      "hosts": [
+        "api.expo.dev",
+        "u.expo.dev",
+        "apps.apple.com",
+        "play.google.com",
+        "repo.maven.apache.org",
+        "timestamp.acs.microsoft.com",
+        "registry.npmjs.org",
+        "open-vsx.org",
+        "googlechromelabs.github.io",
+        "challenges.cloudflare.com"
+      ]
+    },
+    {
+      "reason": "Web search engines a preview opens when the user searches",
+      "hosts": [
+        "duckduckgo.com",
+        "kagi.com",
+        "search.brave.com",
+        "www.bing.com",
+        "www.ecosia.org",
+        "www.google.com"
+      ]
+    },
+    {
+      "reason": "Help and docs links the user can open; never requested by the app",
+      "hosts": [
+        "claude.com",
+        "platform.claude.com",
+        "developers.openai.com",
+        "docs.x.ai",
+        "docs.github.com",
+        "docs.openclaw.ai",
+        "gemini.google.com",
+        "support.google.com",
+        "hermes-agent.nousresearch.com",
+        "poke.com",
+        "app.instinct.com",
+        "www.meta.com",
+        "git-scm.com",
+        "incubator.callstack.com",
+        "tailwindcss.com",
+        "www.nayuki.io",
+        "a.dev",
+        "developer.android.com",
+        "t3tools.com"
+      ]
+    },
+    {
+      "reason": "XML namespaces, DTDs, schema ids and licenses: identifiers, never fetched",
+      "hosts": [
+        "www.w3.org",
+        "schemas.android.com",
+        "schemas.microsoft.com",
+        "schemas.openxmlformats.org",
+        "purl.oclc.org",
+        "purl.org",
+        "ns.adobe.com",
+        "www.idpf.org",
+        "www.daisy.org",
+        "openoffice.org",
+        "json-schema.org",
+        "html.spec.whatwg.org",
+        "www.apple.com",
+        "www.apache.org",
+        "openfontlicense.org"
+      ]
+    },
+    {
+      "reason": "T3 Connect reachability: a DNS-over-HTTPS lookup every 5 minutes while a tunnel is up, to tell a network outage from a relay outage",
+      "hosts": ["1.1.1.1"]
+    },
+    {
+      "reason": "Made-up machine names in mobile showcase screenshots; never requested",
+      "hosts": ["pocket-pi.t3.sh", "suspense-vps.hel1.t3.sh", "studio-gpu.t3.sh"]
+    }
+  ]
+}

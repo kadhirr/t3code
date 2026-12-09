@@ -15074,5 +15074,29 @@
   "5a6ecd53c23f1ef1": [["address"], " · sparowano bezpośrednio"],
   "d26940b4c84bc412": "Nie udało się sparować bezpośrednio",
   "cf60d69dc03bf548": "Podczas parowania ta trasa została zmieniona lub usunięta.",
-  "20102b1884591f73": "Brak agentów"
+  "20102b1884591f73": "Brak agentów",
+  "f5f869da7972da87": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Opublikowano ", ["count"], " plany"],
+        "many": ["Opublikowano ", ["count"], " planów"],
+        "one": ["Opublikowano ", ["count"], " plan"],
+        "other": ["Opublikowano ", ["count"], " planu"]
+      }
+    ]
+  ],
+  "833a9ca3726e5175": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano opublikować ", ["count"], " plany"],
+        "many": ["Próbowano opublikować ", ["count"], " planów"],
+        "one": ["Próbowano opublikować ", ["count"], " plan"],
+        "other": ["Próbowano opublikować ", ["count"], " planu"]
+      }
+    ]
+  ]
 }

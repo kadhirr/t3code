@@ -5,6 +5,7 @@ import {
   compactDynamicToolOutput,
   compactT3McpToolOutput,
   mcpToolResultOutput,
+  publishedPlanAttachmentIdFromToolItem,
   SEND_TO_USER_MAX_LENGTH,
   sentMessageFromToolItem,
   toolOutputImages,
@@ -48,6 +49,26 @@ describe("compactDynamicToolOutput", () => {
       compactT3McpToolOutput("t3-code.preview_recording_stop", { isError: true, id: "ignored" }),
     ).toEqual({ isError: true });
     expect(compactT3McpToolOutput("other.send_to_user", output)).toBeUndefined();
+  });
+
+  it("keeps a published plan's attachment id and reads it only from t3_publish_plan", () => {
+    const planAttachmentId = "thread-1-plan-md";
+    const output = JSON.stringify({ planAttachmentId, message: "Published." });
+    expect(compactDynamicToolOutput([{ type: "text", text: output }])).toEqual({
+      planAttachmentId,
+    });
+    expect(
+      publishedPlanAttachmentIdFromToolItem({ toolName: "t3-code.t3_publish_plan", output }),
+    ).toBe(planAttachmentId);
+    expect(
+      publishedPlanAttachmentIdFromToolItem({ toolName: "t3-code.send_to_user", output }),
+    ).toBeUndefined();
+    expect(
+      publishedPlanAttachmentIdFromToolItem({
+        toolName: "t3-code.t3_publish_plan",
+        output: { isError: true, planAttachmentId },
+      }),
+    ).toBeUndefined();
   });
 
   it("keeps explicit envelope failure while dropping error text and arbitrary output", () => {

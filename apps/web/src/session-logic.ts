@@ -9,6 +9,7 @@ import {
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2RunAttempt,
   type OrchestrationV2TurnItem,
+  PlanId,
   type RunId,
   type ToolActivitySurface,
   type ToolActivityIcon,
@@ -25,6 +26,7 @@ import type { McpAppReference } from "@t3tools/shared/mcpApp";
 import {
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
+  publishedPlanAttachmentIdFromToolItem,
   sentMessageFromToolItem,
 } from "@t3tools/shared/toolOutput";
 import {
@@ -258,6 +260,64 @@ export function findLatestTaskList(projection: ThreadStructure | null): TaskList
     }
   }
   return latest === null || latest.steps.length === 0 ? null : latest;
+}
+
+/** A plan an agent wrote: from its plan mode, or published with `t3_publish_plan`. */
+export type AgentPlanRevision = {
+  readonly id: TurnItemId;
+  readonly runId: RunId | null;
+  readonly updatedAt: string;
+} & (
+  | { readonly source: "plan-mode"; readonly markdown: string }
+  /** A published plan lives in a thread attachment; load it with usePublishedPlanMarkdown. */
+  | { readonly source: "tool"; readonly attachmentId: string }
+);
+
+function publishedPlanOf(item: ThreadStructure["turnItems"][number]) {
+  return item.type === "dynamic_tool" && item.status === "completed"
+    ? publishedPlanAttachmentIdFromToolItem(item)
+    : undefined;
+}
+
+/**
+ * Every plan the thread's agents wrote, oldest first, in timeline order. A rolled-back plan is
+ * left out. Each plan an agent wrote again is a revision of the one before.
+ */
+export function listAgentPlans(
+  projection: Pick<ThreadStructure, "plans" | "visibleTurnItems"> | null,
+): AgentPlanRevision[] {
+  if (projection === null) return [];
+  const supersededPlanIds = new Set(
+    projection.plans.flatMap((plan) => (plan.status === "superseded" ? [plan.id] : [])),
+  );
+  const revisions: AgentPlanRevision[] = [];
+  for (const { item } of projection.visibleTurnItems) {
+    if (item.type === "proposed_plan") {
+      if (item.streaming || supersededPlanIds.has(item.planId) || item.markdown.trim() === "") {
+        continue;
+      }
+      revisions.push({
+        id: item.id,
+        runId: item.runId,
+        markdown: item.markdown,
+        source: "plan-mode",
+        updatedAt: DateTime.formatIso(item.updatedAt),
+      });
+      continue;
+    }
+    if (item.type !== "dynamic_tool") continue;
+    const published = publishedPlanOf(item);
+    if (published !== undefined) {
+      revisions.push({
+        id: item.id,
+        runId: item.runId,
+        attachmentId: published,
+        source: "tool",
+        updatedAt: DateTime.formatIso(item.updatedAt),
+      });
+    }
+  }
+  return revisions;
 }
 
 const STANDALONE_V2_ITEM_TYPES = new Set<OrchestrationV2ProjectedTurnItem["item"]["type"]>([
@@ -739,6 +799,27 @@ export function deriveTimelineEntriesFromVisibleTurnItems(
         historyOrdinal: item.ordinal,
         runId: item.runId,
         htmlRender,
+        ...attemptMetadata,
+      });
+      continue;
+    }
+
+    const publishedPlan = publishedPlanOf(item);
+    if (publishedPlan !== undefined) {
+      entries.push({
+        id: item.id,
+        kind: "proposed-plan",
+        createdAt,
+        historyOrdinal: item.ordinal,
+        proposedPlan: {
+          id: PlanId.make(`published:${item.id}`),
+          runId: item.runId,
+          planMarkdown: "",
+          attachmentId: publishedPlan,
+          status: "active",
+          createdAt,
+          updatedAt: DateTime.formatIso(item.updatedAt),
+        },
         ...attemptMetadata,
       });
       continue;

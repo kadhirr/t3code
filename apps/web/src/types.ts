@@ -95,6 +95,8 @@ export interface ProposedPlan {
   readonly id: PlanId;
   readonly runId: RunId | null;
   readonly planMarkdown: string;
+  /** Set for a plan published with `t3_publish_plan`; its text is in this attachment. */
+  readonly attachmentId?: string;
   readonly status: OrchestrationV2PlanArtifact["status"];
   readonly createdAt: string;
   readonly updatedAt: string;

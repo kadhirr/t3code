@@ -23271,5 +23271,33 @@
   "56a3cb02e961194c": "Aucun sous-agent pour le moment",
   "1108860eb12b1a2c": "Ouvrir proactivement les panneaux des sous-agents, des pull requests et des modifications",
   "5343a6d5a58c9fee": "Ouvre d’abord les sous-agents actifs et les pull requests associées. Sinon, ouvre Modifications pour des changements touchant au moins 3 fichiers ou 50 lignes.",
-  "03f05e395eb0ecad": "proactif ouvrir automatiquement sous-agents agents diff pull request pr panneau de droite agent fin"
+  "03f05e395eb0ecad": "proactif ouvrir automatiquement sous-agents agents diff pull request pr panneau de droite agent fin",
+  "f5f869da7972da87": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " plan publié"], "other": [["count"], " plans publiés"] }
+    ]
+  ],
+  "833a9ca3726e5175": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de publication de ", ["count"], " plan"],
+        "other": ["Tentative de publication de ", ["count"], " plans"]
+      }
+    ]
+  ],
+  "d60ce1b8b2f07096": "Plan de l’agent",
+  "3c7143b63f150958": "Pas encore de plan. Il apparaîtra ici quand l’agent en aura terminé un.",
+  "01f6d52e0912714d": ["Dernier plan, version ", ["revision"], " sur ", ["total"]],
+  "2d1a02dcf1edfd66": ["Version ", ["revision"], " sur ", ["total"]],
+  "74e7dc7b795397e2": "Publié par l’agent",
+  "e64129112a93a020": "Issu du mode plan",
+  "075308d0c6c67a4a": "Version précédente",
+  "d32836532931e07d": "Version suivante",
+  "f1e1dc74eb233c16": "Plan",
+  "a4378274ad29c5be": "Ouvrir le plan de l’agent",
+  "b26110494578210e": "Impossible de charger ce plan."
 }

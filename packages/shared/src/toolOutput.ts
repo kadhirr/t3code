@@ -20,6 +20,9 @@ import { resolveT3McpToolId } from "./t3McpToolPresentation.ts";
 export const SEND_TO_USER_TOOL_NAME = "send_to_user";
 // 4,000 UTF-16 units stay inside MAX_PARSED_BYTES even as 3-byte characters.
 export const SEND_TO_USER_MAX_LENGTH = 4_000;
+export const PUBLISH_PLAN_TOOL_NAME = "t3_publish_plan";
+// The plan is stored as a thread attachment, and only its id travels in the result.
+export const PUBLISH_PLAN_MAX_BYTES = 200 * 1024;
 
 const MAX_PARSED_BYTES = 16_384;
 const MAX_METADATA_BYTES = 8_192;
@@ -62,6 +65,7 @@ interface CompactToolOutput {
   guides?: Array<{ outcome: "started" | "running" | "failed" }>;
   checks?: Array<{ rerun: boolean }>;
   sentMessage?: string;
+  planAttachmentId?: string;
 }
 
 function readResult(value: unknown, budget: ResultReadBudget, depth = 0): ResultEnvelope {
@@ -192,6 +196,8 @@ export function compactDynamicToolOutput(
     ) {
       output.sentMessage = data.sentMessage;
     }
+    const planAttachmentId = boundedId(data.planAttachmentId);
+    if (planAttachmentId !== undefined) output.planAttachmentId = planAttachmentId;
     const htmlRender = readHtmlRenderReference(data.htmlRender);
     if (htmlRender !== undefined) output.htmlRender = htmlRender;
     const mcpApp = readMcpAppReference(data[MCP_APP_OUTPUT_KEY]);
@@ -288,6 +294,21 @@ export function sentMessageFromToolItem(item: {
   }
   const output = compactDynamicToolOutput(item.output);
   return output?.isError ? undefined : output?.sentMessage;
+}
+
+/** The attachment holding the plan an agent published with `t3_publish_plan`. */
+export function publishedPlanAttachmentIdFromToolItem(item: {
+  readonly toolName: string | null | undefined;
+  readonly output?: unknown;
+}): string | undefined {
+  if (
+    item.toolName !== OPENCODE_CODE_MODE_TOOL_NAME &&
+    resolveT3McpToolId(item.toolName) !== PUBLISH_PLAN_TOOL_NAME
+  ) {
+    return undefined;
+  }
+  const output = compactDynamicToolOutput(item.output);
+  return output?.isError ? undefined : output?.planAttachmentId;
 }
 
 /** The thread-owned file `preview_recording_stop` stored for the agent. */

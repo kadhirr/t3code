@@ -24797,5 +24797,40 @@
   "56a3cb02e961194c": "Brak subagentów",
   "1108860eb12b1a2c": "Proaktywnie otwieraj panele subagentów, pull requestów i zmian",
   "5343a6d5a58c9fee": "Najpierw otwieraj aktywnych subagentów i powiązane pull requesty. Poza tym otwieraj Zmiany dla edycji w co najmniej 3 plikach lub 50 wierszach.",
-  "03f05e395eb0ecad": "proaktywnie automatycznie otwórz subagenci agenci diff pull request pr prawy panel agent zakończenie"
+  "03f05e395eb0ecad": "proaktywnie automatycznie otwórz subagenci agenci diff pull request pr prawy panel agent zakończenie",
+  "f5f869da7972da87": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Opublikowano ", ["count"], " plany"],
+        "many": ["Opublikowano ", ["count"], " planów"],
+        "one": ["Opublikowano ", ["count"], " plan"],
+        "other": ["Opublikowano ", ["count"], " planu"]
+      }
+    ]
+  ],
+  "833a9ca3726e5175": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano opublikować ", ["count"], " plany"],
+        "many": ["Próbowano opublikować ", ["count"], " planów"],
+        "one": ["Próbowano opublikować ", ["count"], " plan"],
+        "other": ["Próbowano opublikować ", ["count"], " planu"]
+      }
+    ]
+  ],
+  "d60ce1b8b2f07096": "Plan agenta",
+  "3c7143b63f150958": "Nie ma jeszcze planu. Pojawi się tutaj, gdy agent go ukończy.",
+  "01f6d52e0912714d": ["Najnowszy plan, wersja ", ["revision"], " z ", ["total"]],
+  "2d1a02dcf1edfd66": ["Wersja ", ["revision"], " z ", ["total"]],
+  "74e7dc7b795397e2": "Opublikowany przez agenta",
+  "e64129112a93a020": "Z trybu planowania",
+  "075308d0c6c67a4a": "Wcześniejsza wersja",
+  "d32836532931e07d": "Późniejsza wersja",
+  "f1e1dc74eb233c16": "Plan",
+  "a4378274ad29c5be": "Otwórz plan agenta",
+  "b26110494578210e": "Nie udało się wczytać tego planu."
 }

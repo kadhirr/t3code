@@ -22870,5 +22870,33 @@
   "56a3cb02e961194c": "No subagents yet",
   "1108860eb12b1a2c": "Open subagents, pull requests, and changes panels proactively",
   "5343a6d5a58c9fee": "Open active subagents and linked pull requests first. Otherwise, open Changes for edits to at least 3 files or 50 lines.",
-  "03f05e395eb0ecad": "proactive automatically open subagents agents diff pull request pr right panel agent completion"
+  "03f05e395eb0ecad": "proactive automatically open subagents agents diff pull request pr right panel agent completion",
+  "f5f869da7972da87": [
+    [
+      "count",
+      "plural",
+      { "one": ["Published ", ["count"], " plan"], "other": ["Published ", ["count"], " plans"] }
+    ]
+  ],
+  "833a9ca3726e5175": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to publish ", ["count"], " plan"],
+        "other": ["Tried to publish ", ["count"], " plans"]
+      }
+    ]
+  ],
+  "d60ce1b8b2f07096": "Agent plan",
+  "3c7143b63f150958": "No plan yet. It appears here when the agent finishes one.",
+  "01f6d52e0912714d": ["Latest plan, revision ", ["revision"], " of ", ["total"]],
+  "2d1a02dcf1edfd66": ["Revision ", ["revision"], " of ", ["total"]],
+  "74e7dc7b795397e2": "Published by the agent",
+  "e64129112a93a020": "From plan mode",
+  "075308d0c6c67a4a": "Earlier revision",
+  "d32836532931e07d": "Later revision",
+  "f1e1dc74eb233c16": "Plan",
+  "a4378274ad29c5be": "Open the agent plan",
+  "b26110494578210e": "This plan could not be loaded."
 }

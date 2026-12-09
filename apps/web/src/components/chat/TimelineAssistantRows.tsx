@@ -18,6 +18,7 @@ import { captureAssistantMessageOpening } from "~/lib/assistantTextSelection";
 import { responseContextRecord } from "~/lib/composerContextRecords";
 import { Button } from "../ui/button";
 import { ProposedPlanCard } from "./ProposedPlanCard";
+import { usePublishedPlanMarkdown } from "./usePublishedPlanMarkdown";
 import { HtmlRenderFrame } from "./HtmlRenderFrame";
 import { McpAppFrame } from "./McpAppFrame";
 import { readResponseSubagents, useAssistantMessageText } from "../../state/entities";
@@ -357,11 +358,19 @@ export function ProposedPlanTimelineRow({
   row: Extract<TimelineRow, { kind: "proposed-plan" }>;
 }) {
   const ctx = use(TimelineRowCtx);
+  const attachmentId = row.proposedPlan.attachmentId ?? null;
+  const published = usePublishedPlanMarkdown(ctx.activeThreadEnvironmentId, attachmentId);
+  // A published plan waits for its attachment; the card needs the whole text to fold it.
+  if (attachmentId !== null && published.status !== "ready") return null;
 
   return (
     <div className="min-w-0 px-1 py-0.5">
       <ProposedPlanCard
-        planMarkdown={row.proposedPlan.planMarkdown}
+        planMarkdown={
+          attachmentId !== null && published.status === "ready"
+            ? published.markdown
+            : row.proposedPlan.planMarkdown
+        }
         environmentId={ctx.activeThreadEnvironmentId}
         threadRef={ctx.threadRef ?? undefined}
         cwd={ctx.markdownCwd}

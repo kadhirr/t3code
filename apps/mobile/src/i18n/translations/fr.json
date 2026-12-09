@@ -14036,5 +14036,22 @@
   "5a6ecd53c23f1ef1": [["address"], " · associé directement"],
   "d26940b4c84bc412": "Impossible d’associer directement",
   "cf60d69dc03bf548": "Cette route a été modifiée ou supprimée pendant l’association.",
-  "20102b1884591f73": "Pas encore d’agent"
+  "20102b1884591f73": "Pas encore d’agent",
+  "f5f869da7972da87": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " plan publié"], "other": [["count"], " plans publiés"] }
+    ]
+  ],
+  "833a9ca3726e5175": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de publication de ", ["count"], " plan"],
+        "other": ["Tentative de publication de ", ["count"], " plans"]
+      }
+    ]
+  ]
 }

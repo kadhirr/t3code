@@ -13837,5 +13837,25 @@
   "5a6ecd53c23f1ef1": [["address"], " · parkopplad direkt"],
   "d26940b4c84bc412": "Det gick inte att parkoppla direkt",
   "cf60d69dc03bf548": "Den här rutten ändrades eller togs bort under parkopplingen.",
-  "20102b1884591f73": "Inga agenter än"
+  "20102b1884591f73": "Inga agenter än",
+  "f5f869da7972da87": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Publicerade ", ["count"], " plan"],
+        "other": ["Publicerade ", ["count"], " planer"]
+      }
+    ]
+  ],
+  "833a9ca3726e5175": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte publicera ", ["count"], " plan"],
+        "other": ["Försökte publicera ", ["count"], " planer"]
+      }
+    ]
+  ]
 }

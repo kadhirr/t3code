@@ -14029,5 +14029,22 @@
   "5a6ecd53c23f1ef1": [["address"], " · direkt gekoppelt"],
   "d26940b4c84bc412": "Direkte Kopplung fehlgeschlagen",
   "cf60d69dc03bf548": "Diese Route wurde während der Kopplung geändert oder entfernt.",
-  "20102b1884591f73": "Noch keine Agenten"
+  "20102b1884591f73": "Noch keine Agenten",
+  "f5f869da7972da87": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " Plan veröffentlicht"], "other": [["count"], " Pläne veröffentlicht"] }
+    ]
+  ],
+  "833a9ca3726e5175": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ", ["count"], " Plan zu veröffentlichen"],
+        "other": ["Versucht, ", ["count"], " Pläne zu veröffentlichen"]
+      }
+    ]
+  ]
 }

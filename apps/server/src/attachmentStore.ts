@@ -8,6 +8,7 @@ import {
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
   previewRecordingIdFromToolItem,
+  publishedPlanAttachmentIdFromToolItem,
 } from "@t3tools/shared/toolOutput";
 
 import {
@@ -139,7 +140,8 @@ export function threadHtmlRenderAttachmentIds(
     const attachmentId =
       htmlRenderFromToolItem(item)?.attachmentId ??
       mcpAppFromToolItem(item)?.attachmentId ??
-      previewRecordingIdFromToolItem(item);
+      previewRecordingIdFromToolItem(item) ??
+      publishedPlanAttachmentIdFromToolItem(item);
     return attachmentId !== undefined &&
       parseThreadSegmentFromAttachmentId(attachmentId) === segment
       ? [attachmentId]

@@ -23005,5 +23005,36 @@
   "56a3cb02e961194c": "Inga subagenter ännu",
   "1108860eb12b1a2c": "Öppna panelerna för subagenter, pull requests och ändringar proaktivt",
   "5343a6d5a58c9fee": "Öppna aktiva subagenter och länkade pull requests först. Annars öppnas Ändringar för redigeringar av minst 3 filer eller 50 rader.",
-  "03f05e395eb0ecad": "proaktiv öppna automatiskt subagenter agenter diff pull request pr högerpanel agent slutförd"
+  "03f05e395eb0ecad": "proaktiv öppna automatiskt subagenter agenter diff pull request pr högerpanel agent slutförd",
+  "f5f869da7972da87": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Publicerade ", ["count"], " plan"],
+        "other": ["Publicerade ", ["count"], " planer"]
+      }
+    ]
+  ],
+  "833a9ca3726e5175": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte publicera ", ["count"], " plan"],
+        "other": ["Försökte publicera ", ["count"], " planer"]
+      }
+    ]
+  ],
+  "d60ce1b8b2f07096": "Agentens plan",
+  "3c7143b63f150958": "Ingen plan än. Den visas här när agenten har gjort klart en.",
+  "01f6d52e0912714d": ["Senaste planen, version ", ["revision"], " av ", ["total"]],
+  "2d1a02dcf1edfd66": ["Version ", ["revision"], " av ", ["total"]],
+  "74e7dc7b795397e2": "Publicerad av agenten",
+  "e64129112a93a020": "Från planläget",
+  "075308d0c6c67a4a": "Tidigare version",
+  "d32836532931e07d": "Senare version",
+  "f1e1dc74eb233c16": "Plan",
+  "a4378274ad29c5be": "Öppna agentens plan",
+  "b26110494578210e": "Den här planen kunde inte läsas in."
 }

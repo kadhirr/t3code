@@ -23235,5 +23235,33 @@
   "56a3cb02e961194c": "Noch keine Subagenten",
   "1108860eb12b1a2c": "Subagenten-, Pull-Request- und Änderungs-Panels proaktiv öffnen",
   "5343a6d5a58c9fee": "Aktive Subagenten und verknüpfte Pull Requests zuerst öffnen. Andernfalls „Änderungen“ bei Bearbeitungen an mindestens 3 Dateien oder 50 Zeilen öffnen.",
-  "03f05e395eb0ecad": "proaktiv automatisch öffnen subagenten agenten diff pull request pr rechter bereich agent abschluss"
+  "03f05e395eb0ecad": "proaktiv automatisch öffnen subagenten agenten diff pull request pr rechter bereich agent abschluss",
+  "f5f869da7972da87": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " Plan veröffentlicht"], "other": [["count"], " Pläne veröffentlicht"] }
+    ]
+  ],
+  "833a9ca3726e5175": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ", ["count"], " Plan zu veröffentlichen"],
+        "other": ["Versucht, ", ["count"], " Pläne zu veröffentlichen"]
+      }
+    ]
+  ],
+  "d60ce1b8b2f07096": "Agentenplan",
+  "3c7143b63f150958": "Noch kein Plan. Er erscheint hier, sobald der Agent einen fertigstellt.",
+  "01f6d52e0912714d": ["Neuester Plan, Version ", ["revision"], " von ", ["total"]],
+  "2d1a02dcf1edfd66": ["Version ", ["revision"], " von ", ["total"]],
+  "74e7dc7b795397e2": "Vom Agenten veröffentlicht",
+  "e64129112a93a020": "Aus dem Planmodus",
+  "075308d0c6c67a4a": "Frühere Version",
+  "d32836532931e07d": "Spätere Version",
+  "f1e1dc74eb233c16": "Plan",
+  "a4378274ad29c5be": "Agentenplan öffnen",
+  "b26110494578210e": "Dieser Plan konnte nicht geladen werden."
 }

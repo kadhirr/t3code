@@ -28,6 +28,7 @@ import {
   deriveCanInterruptRunningThread,
   deriveTimelineEntriesFromVisibleTurnItems,
   deriveTimelineEntriesFromVisibleTurnItemsWithState,
+  listAgentPlans,
   deriveRevertTurnCountByUserMessageId,
   derivePhase,
   isLatestRunSettled,
@@ -449,6 +450,84 @@ describe("V2 session presentation", () => {
         ),
       ).toEqual({ "user-2": 0 });
     });
+  });
+
+  it("lists plan-mode and published plans as revisions, and shows a published plan as a plan", () => {
+    const now = DateTime.makeUnsafe("2026-06-20T00:00:00.000Z");
+    const threadId = ThreadId.make("thread-plans");
+    const runId = RunId.make("run-plans");
+    const base = (id: string, ordinal: number) => ({
+      id: TurnItemId.make(id),
+      threadId,
+      runId,
+      nodeId: null,
+      providerThreadId: null,
+      providerTurnId: null,
+      nativeItemRef: null,
+      parentItemId: null,
+      ordinal,
+      status: "completed" as const,
+      title: null,
+      startedAt: now,
+      completedAt: now,
+      updatedAt: now,
+    });
+    const planMode = (id: string, ordinal: number, planId: string, markdown: string) =>
+      ({
+        ...base(id, ordinal),
+        type: "proposed_plan" as const,
+        planId: PlanId.make(planId),
+        markdown,
+        streaming: false,
+      }) satisfies OrchestrationV2TurnItem;
+    const published = {
+      ...base("item-published", 2),
+      type: "dynamic_tool" as const,
+      toolName: "t3-code.t3_publish_plan",
+      input: { markdown: "# Plan v3" },
+      output: { planAttachmentId: "thread-plans-plan-v3-md", message: "Published." },
+    } satisfies OrchestrationV2TurnItem;
+    const items = [
+      planMode("item-rolled-back", 0, "plan-rolled-back", "# Undone plan"),
+      planMode("item-plan-mode", 1, "plan-mode", "# Plan v2"),
+      published,
+    ];
+    const visibleTurnItems = items.map((item, position) => ({
+      position,
+      visibility: "local" as const,
+      sourceThreadId: threadId,
+      sourceItemId: item.id,
+      item,
+    }));
+    const plans = [
+      {
+        id: PlanId.make("plan-rolled-back"),
+        threadId,
+        runId,
+        nodeId: NodeId.make("node"),
+        status: "superseded" as const,
+        kind: "proposed_plan" as const,
+        markdown: "# Undone plan",
+      },
+    ];
+
+    expect(
+      listAgentPlans({ plans, visibleTurnItems }).map((revision) =>
+        revision.source === "tool" ? revision.attachmentId : revision.markdown,
+      ),
+    ).toEqual(["# Plan v2", "thread-plans-plan-v3-md"]);
+    expect(listAgentPlans(null)).toEqual([]);
+    const entries = deriveTimelineEntriesFromVisibleTurnItems({
+      visibleTurnItems,
+      optimisticMessages: [],
+    });
+    expect(
+      entries.flatMap((entry) =>
+        entry.kind === "proposed-plan" && entry.id === published.id
+          ? [entry.proposedPlan.attachmentId]
+          : [],
+      ),
+    ).toEqual(["thread-plans-plan-v3-md"]);
   });
 
   it("uses visible turn item order and keeps provider errors in the work log", () => {
